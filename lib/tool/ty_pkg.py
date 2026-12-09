@@ -424,8 +424,6 @@ def tc_finder(data, lat_indices, lon_indices, lat_start, lon_start, lat_grid, lo
         minima_positions = filtered_positions  
 
         # reject candidates farther than max_step_km per 6 h from the last fix (default 400 km;
-        # set max_step_km=None to disable)
-        # (the limit scales with the time since the last fix, e.g. 2*max_step_km after 12 h)
         if max_step_km is not None and len(min_position) > 0:
             hours_since_fix = abs((pred_time - last_key).total_seconds()) / 3600.0
             step_limit = max_step_km * hours_since_fix / 6.0
